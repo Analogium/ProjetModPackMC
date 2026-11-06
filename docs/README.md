@@ -135,3 +135,13 @@ nouveau : c'est un comportement de CodeGraph, pas du lanceur.
 Ces vérifications concernent l'ancienne organisation : jonctions `.codex` et
 `.claude/docs`, script `setup-ai.ps1` et trois fichiers Java. Le passage aux
 dossiers `.claude/` et `.codex/` versionnés n'a pas été revérifié dans Codex.
+
+Le 6 novembre 2026, sous Windows natif : Node.js LTS 26.13 installé avec
+`winget install --id OpenJS.NodeJS.LTS`, puis CodeGraph 1.6.2 avec la commande
+ci-dessus. CodeGraph embarque un binaire par plateforme
+(`codegraph-win32-x64`) : Node ne sert qu'à le lancer, sa version importe peu.
+Index `.codegraph/` de 5 fichiers, 8 nœuds et 7 relations ; le lanceur de
+`.mcp.json` a répondu à `initialize` et listé `codegraph_explore`. Les deux
+processus restés actifs après le test ont été arrêtés à la main. Après
+redémarrage de VS Code, Claude Code a chargé le serveur et `codegraph_explore`
+a renvoyé `ModDevARPG.java`.

@@ -12,10 +12,14 @@ dossier :
 ## Périmètre
 
 Les listes couvrent la consultation Git, l'ajout à l'index, fetch, le changement
-ordinaire de branche, les requêtes CodeGraph, toutes les tâches du wrapper
-Gradle (`./gradlew`, `.\gradlew`, `gradlew.bat`) et les commandes PowerShell
-de lecture. Le code exécuté par Gradle doit rester de confiance : autoriser
-le wrapper autorise les scripts du build et leurs effets.
+ordinaire de branche, les requêtes CodeGraph, le wrapper Gradle (`./gradlew`,
+`.\gradlew`, `gradlew.bat`) et les commandes PowerShell de lecture. Claude
+autorise toutes les tâches du wrapper ; Codex seulement `build`, `test`,
+`classes`, `compileJava`, `processResources`, `runClient`, `runServer`,
+`runData`, `runGameTestServer`, `tasks`, `help` et `--version` ; ses autres
+tâches, dont `clean` et `installClient` (qui écrit hors du dépôt), suivent le
+traitement habituel des commandes inconnues. Le code exécuté par Gradle doit rester de confiance :
+autoriser le wrapper autorise les scripts du build et leurs effets.
 
 Les suppressions, réécritures Git, commits, pushes, lancements de workflows et
 opérations système sensibles demandent confirmation. Les outils du serveur MCP

@@ -3,7 +3,7 @@
 Point d'entrée du projet, pour les humains comme pour les agents.
 **À lire avant toute modification, à mettre à jour après** (voir [§ 8](#8-modifier-le-projet)).
 
-Dernière vérification de l'état décrit ici : 2026-11-01, commit `84340a2`.
+Dernière vérification de l'état décrit ici : 2026-11-06, commit `9a231df` (relecture du dépôt, des logs locaux et des runs GitHub Actions ; serveur Minestrator non revérifié).
 
 ## 1. Fiche du projet
 
@@ -29,12 +29,12 @@ Le projet **ne contient encore aucun gameplay** : une classe de mod vide et un g
 | Point vérifié | Résultat |
 |---|---|
 | `./gradlew build` en local | OK, produit `build/libs/moddevarpg-1.0.0.jar` |
-| Workflow `Build` sur GitHub | OK sur `84340a2` |
-| Client de développement | `runClient` sous Windows le 2026-11-02, avec les exemples du template : mod chargé, monde solo créé, rejoint, sauvegardé et quitté sans erreur. Non relancé depuis leur retrait |
+| Workflow `Build` sur GitHub | OK sur chaque run de `0146474` à `9a231df` (`main`, 2026-11-02) ; gametests inclus depuis `3fd3ba5` |
+| Client de développement | `runClient` sous Windows le 2026-11-02, avec les exemples du template : mod chargé, monde solo créé, rejoint, sauvegardé et quitté sans erreur. Après leur retrait, lancement `Client` depuis VS Code le 2026-11-06 : mod chargé, ressources chargées, arrêt normal, aucune erreur liée au mod ; aucun monde ouvert |
 | `gradlew.bat build` sous Windows | OK le 2026-11-02, après retrait des exemples |
 | Serveur dédié | `runServer` sous Windows le 2026-11-02, avec les exemples : mod chargé, monde prêt, aucune erreur liée au mod ; aucune connexion de joueur testée. Après leur retrait, chargement sur serveur couvert par le gametest |
 | Déploiement | Tag `v1.0.0` le 2026-11-02 : workflow réussi, `mods/ModDevARPG.jar` présent sur le serveur DEV, mod chargé et serveur démarré d'après la console. Aucune connexion de joueur testée (voir [infrastructure](docs/infrastructure/README.md)) |
-| Tests automatisés | Gametest `moddevarpg:mod_loads` (chargement du mod sur serveur de test) : `runGameTestServer` OK sous Windows le 2026-11-02 ; un échec volontaire donne bien `BUILD FAILED`. Pas encore exécuté dans GitHub Actions |
+| Tests automatisés | Gametest `moddevarpg:mod_loads` (chargement du mod sur serveur de test) : `runGameTestServer` OK sous Windows le 2026-11-02 ; un échec volontaire donne bien `BUILD FAILED`. Exécuté dans GitHub Actions depuis `3fd3ba5` : runs `Build` et déploiement `v1.0.0` réussis |
 
 ## 3. Cadrage
 
