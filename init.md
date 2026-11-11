@@ -37,7 +37,7 @@ Le 2026-11-11, le projet est passé de Minecraft 1.21.11 à **1.21.1** : Create 
 | Serveur dédié | `runServer` sous Windows le 2026-11-02, avec les exemples : mod chargé, monde prêt, aucune erreur liée au mod ; aucune connexion de joueur testée. Après leur retrait, chargement sur serveur couvert par le gametest |
 | Déploiement | Tag `v1.0.0` le 2026-11-02 : workflow réussi, `mods/ModDevARPG.jar` présent sur le serveur DEV, mod chargé et serveur démarré d'après la console. Aucune connexion de joueur testée (voir [infrastructure](docs/infrastructure/README.md)) |
 | Tests automatisés | Gametest `modloads` (chargement du mod sur serveur de test). En 1.21.1, le 2026-11-11 sous Windows : `build` et `runGameTestServer` OK ; un test volontairement en échec et un mod qui ne charge pas donnent bien `BUILD FAILED`. Pas encore exécuté dans GitHub Actions en 1.21.1 (en 1.21.11 : runs `Build` et déploiement `v1.0.0` réussis) |
-| Migration 1.21.1 | Lancement `Client` depuis VS Code OK le 2026-11-11 (par l'utilisateur), après correction de la configuration `data` et nettoyage de l'espace de travail Java. Non vérifiés en 1.21.1 : `runServer`, workflow GitHub, serveur Minestrator (encore en 1.21.11 : ne pas déployer avant de le passer en NeoForge 1.21.1) |
+| Migration 1.21.1 | Lancement `Client` depuis VS Code OK le 2026-11-11 (par l'utilisateur), après correction de la configuration `data` et nettoyage de l'espace de travail Java. Non vérifiés en 1.21.1 : `runServer`, workflow GitHub, mod sur le serveur DEV. Serveur DEV réinstallé en NeoForge 21.1.265 le 2026-11-11 (monde neuf, démarrage OK) ; jar à déployer quand GitHub Actions sera débloqué (voir [infrastructure](docs/infrastructure/README.md)) |
 
 ## 3. Cadrage
 

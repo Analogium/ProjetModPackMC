@@ -14,9 +14,14 @@ et le cadrage dans [init.md](../../init.md) : Minecraft 1.21.1, NeoForge
 21.1.265 et Java 21. Le serveur doit disposer d'un environnement compatible ;
 le workflow ne provisionne ni Java ni NeoForge chez Minestrator.
 
-**Migration du 2026-11-11** : le serveur DEV tourne encore en NeoForge 1.21.11.
-Avant tout nouveau déploiement, le passer en NeoForge 1.21.1 (avec autorisation),
-sinon le jar 1.21.1 ne chargera pas.
+**Migration du 2026-11-11** : le serveur DEV a été réinstallé proprement en
+NeoForge 21.1.265 / Minecraft 1.21.1 via le MCP, avec l'accord de l'utilisateur
+(monde 1.21.11 abandonné). Snapshot préalable : « avant-migration-1.21.1 ».
+Le serveur démarre et génère un monde neuf sans erreur. Le mod n'y est pas
+encore : le MCP n'envoie que des fichiers texte, et le workflow de déploiement
+est bloqué tant que le compte GitHub est verrouillé (« account is locked due to
+a billing issue »). Une fois débloqué, lancer **Deploy dev server** à la main
+(`workflow_dispatch`) depuis `main`.
 
 Décision du 2 novembre 2026 : les déploiements passent par **GitHub Actions**,
 avec un délai maximal de **cinq minutes pour le job**, ou par le **MCP
