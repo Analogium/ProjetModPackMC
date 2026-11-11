@@ -25,7 +25,7 @@ via un sous-index ; maintenir les liens lors des déplacements et suppressions.
 ## Recommandations
 
 - [Création et génération de structures](recommandations/structure/README.md) :
-  outils, processus de construction et bonnes pratiques pour Minecraft 1.21.11.
+  outils, processus de construction et bonnes pratiques pour Minecraft 1.21.1.
 
 ## Plans d'implémentation
 

@@ -11,11 +11,11 @@ Dernière vérification de l'état décrit ici : 2026-11-06, commit `9a231df` (r
 |---|---|
 | Nature | Un seul mod Minecraft (pas un modpack, malgré le nom du dépôt) |
 | Nom / identifiant | ModDevARPG / `moddevarpg` |
-| Minecraft | 1.21.11 uniquement (plage stricte `[1.21.11]`) |
-| NeoForge | 21.11.48 |
+| Minecraft | 1.21.1 uniquement (plage stricte `[1.21.1]`) |
+| NeoForge | 21.1.265 |
 | Java | 21 |
 | Build | Gradle 9.2.1, ModDevGradle 2.0.148 |
-| Noms du code | Mappings officiels Mojang, Parchment 2025.12.20 pour les paramètres |
+| Noms du code | Mappings officiels Mojang, Parchment 2024.11.17 pour les paramètres |
 | Dépôt | <https://github.com/Analogium/ProjetModPackMC> (public), branche `main` |
 | Licence | All Rights Reserved pour le mod ; MIT pour les fichiers du template ([TEMPLATE_LICENSE.txt](TEMPLATE_LICENSE.txt)) |
 | Hébergement | Serveur de développement chez Minestrator |
@@ -26,6 +26,8 @@ Les versions et l'identité du mod sont définies dans [gradle.properties](gradl
 
 Le projet **ne contient encore aucun gameplay** : une classe de mod vide et un gametest de chargement. Les exemples du template NeoForge MDK (bloc, item, onglet créatif, config de démonstration) ont été retirés. Le [README.md](README.md) présente brièvement le projet et renvoie vers ce fichier.
 
+Le 2026-11-11, le projet est passé de Minecraft 1.21.11 à **1.21.1** : Create et Create Aeronautics n'existent qu'en 1.21.1 (Create a sauté les versions 1.21.2 à 1.21.11), comme Apotheosis et le portage NeoForge de Morph ; Sophisticated Backpacks et Storage y sont aussi. Les essais de failles faits en 1.21.11 sont archivés sous le tag local `archive/failles-1.21.11` (non poussé), à porter si besoin. Les vérifications ci-dessous datées d'avant le 2026-11-11 portaient sur la 1.21.11.
+
 | Point vérifié | Résultat |
 |---|---|
 | `./gradlew build` en local | OK, produit `build/libs/moddevarpg-1.0.0.jar` |
@@ -34,13 +36,14 @@ Le projet **ne contient encore aucun gameplay** : une classe de mod vide et un g
 | `gradlew.bat build` sous Windows | OK le 2026-11-02, après retrait des exemples |
 | Serveur dédié | `runServer` sous Windows le 2026-11-02, avec les exemples : mod chargé, monde prêt, aucune erreur liée au mod ; aucune connexion de joueur testée. Après leur retrait, chargement sur serveur couvert par le gametest |
 | Déploiement | Tag `v1.0.0` le 2026-11-02 : workflow réussi, `mods/ModDevARPG.jar` présent sur le serveur DEV, mod chargé et serveur démarré d'après la console. Aucune connexion de joueur testée (voir [infrastructure](docs/infrastructure/README.md)) |
-| Tests automatisés | Gametest `moddevarpg:mod_loads` (chargement du mod sur serveur de test) : `runGameTestServer` OK sous Windows le 2026-11-02 ; un échec volontaire donne bien `BUILD FAILED`. Exécuté dans GitHub Actions depuis `3fd3ba5` : runs `Build` et déploiement `v1.0.0` réussis |
+| Tests automatisés | Gametest `modloads` (chargement du mod sur serveur de test). En 1.21.1, le 2026-11-11 sous Windows : `build` et `runGameTestServer` OK ; un test volontairement en échec et un mod qui ne charge pas donnent bien `BUILD FAILED`. Pas encore exécuté dans GitHub Actions en 1.21.1 (en 1.21.11 : runs `Build` et déploiement `v1.0.0` réussis) |
+| Migration 1.21.1 | Lancement `Client` depuis VS Code OK le 2026-11-11 (par l'utilisateur), après correction de la configuration `data` et nettoyage de l'espace de travail Java. Non vérifiés en 1.21.1 : `runServer`, workflow GitHub, serveur Minestrator (encore en 1.21.11 : ne pas déployer avant de le passer en NeoForge 1.21.1) |
 
 ## 3. Cadrage
 
 **Dans le périmètre**
 
-- Un seul mod NeoForge, `moddevarpg`, pour Minecraft 1.21.11 et Java 21.
+- Un seul mod NeoForge, `moddevarpg`, pour Minecraft 1.21.1 et Java 21.
 - Le mod doit fonctionner sur le client et sur un serveur dédié.
 - Déploiement sur le serveur de développement Minestrator.
 
@@ -79,8 +82,9 @@ inventer de fonctionnalité et s'en tenir à la demande reçue.
 │   └── deploy-dev.yml          Déploiement sur le serveur de dev au push d'un tag v*
 └── src/main/
     ├── java/com/analogium/moddevarpg/
-    │   └── ModDevARPG.java        Point d'entrée commun (client et serveur)
-    ├── resources/data/moddevarpg/test_instance/mod_loads.json   Gametest de chargement
+    │   ├── ModDevARPG.java        Point d'entrée commun (client et serveur)
+    │   └── ModDevARPGTests.java   Gametests
+    ├── resources/data/moddevarpg/structure/empty.nbt            Gabarit vide des gametests
     └── templates/META-INF/neoforge.mods.toml                    Métadonnées du mod
 ```
 
@@ -131,7 +135,7 @@ limites. Elles conservent les confirmations pour les opérations sensibles.
 
 **Configuration.** Aucune config n'existe. Une config se définit avec `ModConfigSpec` et s'enregistre par `modContainer.registerConfig(ModConfig.Type.COMMON, SPEC)` ; une config `COMMON` est écrite dans `config/moddevarpg-common.toml`, un fichier par côté, sans synchronisation entre serveur et client.
 
-**Gametests.** Les tests sont des ressources `data/moddevarpg/test_instance/*.json`. [mod_loads.json](src/main/resources/data/moddevarpg/test_instance/mod_loads.json) utilise la fonction vanilla `minecraft:always_pass` et la structure `minecraft:empty` : il réussit dès que le serveur de test démarre avec le mod. Un test de comportement demandera une fonction enregistrée dans le registre `Registries.TEST_FUNCTION`.
+**Gametests.** En 1.21.1, un gametest est une méthode statique annotée `@GameTest` dans une classe annotée `@GameTestHolder(MODID)`, que NeoForge découvre seule ; voir [ModDevARPGTests.java](src/main/java/com/analogium/moddevarpg/ModDevARPGTests.java). Avec `@PrefixGameTestTemplate(false)`, `template = "empty"` désigne [empty.nbt](src/main/resources/data/moddevarpg/structure/empty.nbt), un gabarit vide de 1 bloc. `modLoads` réussit dès que le serveur de test démarre avec le mod. Un mod qui ne charge pas arrête le serveur de test avec le code 0 sans lancer de test : `runGameTestServer` échoue donc aussi si `run/logs/latest.log` ne contient pas le bilan « required tests passed » ([build.gradle](build.gradle)).
 
 **Ressources et métadonnées.**
 
@@ -211,7 +215,7 @@ Cette procédure s'applique à toute modification.
 | Nouveau bloc ou item | Le déclarer via un `DeferredRegister` ; ajouter la traduction, un onglet créatif et les ressources sous `assets/moddevarpg/` (`blockstates/`, `items/`, `models/`, `textures/`) ; pour un bloc, ajouter la loot table sous `data/moddevarpg/loot_table/blocks/` |
 | Texte visible en jeu | Passer par une clé de traduction (`Component.translatable`) dans `assets/moddevarpg/lang/en_us.json` (à créer au premier texte) |
 | Option de config | La définir avec `ModConfigSpec` (voir § 5) ; ajouter la clé `moddevarpg.configuration.<option>` dans `en_us.json` |
-| Comportement à protéger | Ajouter un gametest sous `data/moddevarpg/test_instance/` (voir § 5) |
+| Comportement à protéger | Ajouter une méthode `@GameTest` dans une classe `@GameTestHolder` (voir § 5) |
 | Métadonnées du mod | Modifier le template `neoforge.mods.toml`, jamais la copie dans `build/` ; toute nouvelle variable `${...}` va dans `gradle.properties` et dans `replaceProperties` |
 | Dépendance vers un autre mod | Avec accord : `dependencies` et `repositories` dans `build.gradle`, bloc `[[dependencies.${mod_id}]]` dans le template ; `localRuntime` si elle ne sert qu'à l'exécution en développement |
 | Mixin ou access transformer | Le déclarer dans le template (blocs `[[mixins]]` et `[[accessTransformers]]`, en commentaire aujourd'hui) |
@@ -235,7 +239,7 @@ Cette procédure s'applique à toute modification.
 
 - **Demander une autorisation explicite** avant de committer, de pousser, de lancer le workflow de déploiement, ou d'agir sur le serveur Minestrator.
 - Ne pas accepter l'EULA de Minecraft à la place de l'utilisateur.
-- **Vérifier toute API sur cette version.** Les exemples plus anciens sont souvent faux pour la 1.21.11 : `ResourceLocation`, par exemple, s'appelle ici `Identifier`. En cas de doute, le code du projet et les sources de Minecraft font foi, puis la documentation NeoForge.
+- **Vérifier toute API sur cette version.** Les exemples d'autres versions sont souvent faux pour la 1.21.1 : les plus récents (1.21.2 et après) utilisent par exemple `Identifier`, `test_instance` ou `SavedDataType`, absents ici, où l'on écrit `ResourceLocation` et des gametests annotés. En cas de doute, le code du projet et les sources de Minecraft font foi, puis la documentation NeoForge.
 - **Annoncer ce qui a été testé et ce qui ne l'a pas été.** Un build réussi ne vaut pas validation en jeu.
 - Signaler toute divergence entre ce fichier et le dépôt, et la corriger dans le cadre de la modification en cours.
 

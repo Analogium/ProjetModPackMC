@@ -24,7 +24,7 @@ base {
     archivesName = mod_id
 }
 
-// Minecraft 1.21.11 fournit Java 21 aux joueurs.
+// Minecraft 1.21.1 fournit Java 21 aux joueurs.
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
@@ -59,7 +59,8 @@ neoForge {
         }
 
         data {
-            clientData()
+            // En 1.21.1, un seul type de génération de données (clientData/serverData viennent après).
+            data()
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
 
@@ -129,6 +130,17 @@ tasks.register('installClient') {
         java.nio.file.Files.copy(jarFile.get().asFile.toPath(), target.toPath(),
                 java.nio.file.StandardCopyOption.REPLACE_EXISTING)
         logger.lifecycle("Mod installé : ${target}")
+    }
+}
+
+// En 1.21.1, un échec de chargement du mod arrête le serveur de test avec le code 0, sans lancer
+// aucun gametest : on exige donc le bilan des tests dans le journal.
+tasks.named('runGameTestServer') {
+    def log = file('run/logs/latest.log')
+    doLast {
+        if (!log.exists() || !log.text.contains('required tests passed')) {
+            throw new GradleException("Aucun bilan de gametests dans ${log} : le mod n'a probablement pas chargé.")
+        }
     }
 }
 

@@ -17,7 +17,7 @@ de validation. Le statut décrit la fonctionnalité, pas ce document.
 Ce plan est préliminaire. Les choix proposés restent à confirmer avant
 l'implémentation. Le code examiné lors de la planification initiale contient
 seulement le template NeoForge. Le cadre de [init.md](../../init.md)
-s'applique : Minecraft 1.21.11, NeoForge 21.11.48, Java 21, client et serveur
+s'applique : Minecraft 1.21.1, NeoForge 21.1.265, Java 21, client et serveur
 dédié. Vérifier les API dans les sources de cette version avant de coder ;
 aucune nouvelle dépendance n'est décidée ici.
 

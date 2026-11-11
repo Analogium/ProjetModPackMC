@@ -10,9 +10,13 @@ Le contenu hébergé est appelé « pack » ; ce dépôt produit actuellement un
 mod, `moddevarpg`, et ne gère pas l'assemblage d'un modpack.
 
 Les versions de référence restent dans [gradle.properties](../../gradle.properties)
-et le cadrage dans [init.md](../../init.md) : Minecraft 1.21.11, NeoForge
-21.11.48 et Java 21. Le serveur doit disposer d'un environnement compatible ;
+et le cadrage dans [init.md](../../init.md) : Minecraft 1.21.1, NeoForge
+21.1.265 et Java 21. Le serveur doit disposer d'un environnement compatible ;
 le workflow ne provisionne ni Java ni NeoForge chez Minestrator.
+
+**Migration du 2026-11-11** : le serveur DEV tourne encore en NeoForge 1.21.11.
+Avant tout nouveau déploiement, le passer en NeoForge 1.21.1 (avec autorisation),
+sinon le jar 1.21.1 ne chargera pas.
 
 Décision du 2 novembre 2026 : les déploiements passent par **GitHub Actions**,
 avec un délai maximal de **cinq minutes pour le job**, ou par le **MCP
@@ -34,7 +38,7 @@ du push de sa branche ; il n'y a pas de déclencheur `pull_request` séparé,
 donc une PR venant d'un fork n'est pas compilée.
 
 Un résultat vert confirme le build et le passage des gametests, dont
-`moddevarpg:mod_loads` qui vérifie le chargement du mod sur un serveur
+`modloads` qui vérifie le chargement du mod sur un serveur
 dédié de test. Ce n'est pas une validation de gameplay.
 
 ## Déploiement par GitHub Actions

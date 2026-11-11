@@ -29,7 +29,7 @@ L'inspiration est le [Build Tool de MineColonies](https://minecolonies.com/wiki/
 
 Lors de l'exploration initiale via CodeGraph, le code ne contenait que le
 template NeoForge : aucun système de placement, de réseau métier ou de
-sauvegarde métier. Le cadre reste Minecraft 1.21.11, NeoForge 21.11.48 et
+sauvegarde métier. Le cadre reste Minecraft 1.21.1, NeoForge 21.1.265 et
 Java 21, conformément à [init.md](../../init.md).
 
 ## Périmètre proposé
@@ -69,10 +69,10 @@ restent hors du premier prototype proposé.
 - Confier l'aperçu au client et la décision au serveur. La requête contient
   l'identifiant du modèle et la transformation, jamais une liste arbitraire
   de blocs à écrire. Utiliser les
-  [payloads NeoForge 1.21.11](https://docs.neoforged.net/docs/1.21.11/networking/payload/).
+  [payloads NeoForge 1.21.1](https://docs.neoforged.net/docs/1.21.1/networking/payload/).
 - Enregistrer les placements par dimension : identifiant unique, propriétaire,
   modèle, ancrage et rotation. Le mécanisme
-  [Saved Data](https://docs.neoforged.net/docs/1.21.11/datastorage/saveddata/)
+  [Saved Data](https://docs.neoforged.net/docs/1.21.1/datastorage/saveddata/)
   couvre cette persistance.
 - Garder le rendu et les interfaces dans le code client ; aucune référence
   à `net.minecraft.client.*` dans le code commun.

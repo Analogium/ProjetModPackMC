@@ -1,6 +1,6 @@
 # ModDevARPG
 
-Mod NeoForge pour Minecraft 1.21.11 (Java 21) : un ARPG mêlant gestion et
+Mod NeoForge pour Minecraft 1.21.1 (Java 21) : un ARPG mêlant gestion et
 hack and slash. Le projet est en début de développement.
 
 ## Démarrer
@@ -20,8 +20,8 @@ rejoindre le serveur de dev, qui vérifie les comptes Minecraft.
 ## Jouer avec CurseForge
 
 1. Une seule fois : dans l'application CurseForge, onglet Minecraft,
-   **Create Custom Profile** avec le nom `ModDevARPG`, Minecraft **1.21.11** et
-   le loader **NeoForge 21.11.48** (sinon une version 21.11 plus récente).
+   **Create Custom Profile** avec le nom `ModDevARPG`, Minecraft **1.21.1** et
+   le loader **NeoForge 21.1.265** (sinon une version 21.1 plus récente).
 2. À chaque nouvelle version du mod, jeu fermé :
 
    ```sh
